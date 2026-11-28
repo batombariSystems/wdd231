@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore Abuja's landmarks, parks, cultural attractions and places of interest through the Abuja Business Chamber Discover page.">
+
+    <meta name="author" content="Batombari Nyienakuna">
+
+    <meta property="og:title" content="Discover Abuja | Abuja Business Chamber">
+    <meta property="og:description" content="Discover eight interesting places in Abuja, Nigeria.">
+    <meta property="og:image" content="https://batombariSystems.github.io/wdd231/chamber/images/aso-rock.webp">
+    <meta property="og:url" content="https://batombariSystems.github.io/wdd231/chamber/discover.html">
+    <meta property="og:type" content="website">
+
+    <title>Discover Abuja | Abuja Business Chamber</title>
+
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/normalize.css">
+    <link rel="stylesheet" href="styles/small.css">
+    <link rel="stylesheet" href="styles/larger.css">
+    <link rel="stylesheet" href="styles/discover.css">
+
+    <script src="scripts/discover.js" type="module"></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <div class="logo-mark">ABC</div>
+            <p>Abuja Business Chamber</p>
+        </div>
+
+        <button
+            id="menu-button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="navigation"
+            type="button">
+            ☰
+        </button>
+
+        <nav id="navigation" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="directory.html">Directory</a>
+            <a href="join.html">Join</a>
+            <a href="discover.html" class="active" aria-current="page">Discover</a>
+        </nav>
+    </header>
+
+    <main class="discover-main">
+
+        <section class="page-heading">
+            <h1>Discover Abuja</h1>
+            <p>
+                Explore the beauty, culture, landmarks and attractions
+                of Nigeria's Federal Capital Territory.
+            </p>
+        </section>
+
+        <section class="visitor-message-section" aria-live="polite">
+            <h2 class="visually-hidden">Visitor information</h2>
+            <p id="visit-message">
+                Welcome! Let us know if you have any questions.
+            </p>
+        </section>
+
+        <section class="discover-intro">
+            <h2>Explore Our Wonderful City</h2>
+            <p>
+                Abuja is more than Nigeria's capital city. It is home
+                to remarkable landmarks, beautiful parks, cultural
+                attractions and exciting destinations. Discover
+                some of the places that make Abuja special.
+            </p>
+        </section>
+
+        <section class="discover-grid" id="discover-grid" aria-label="Places of interest in Abuja">
+            <p>Loading places of interest...</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-contact">
+            <h2>Abuja Business Chamber</h2>
+
+            <p>Supporting Business Growth in Abuja, Nigeria</p>
+            <p>Abuja, Federal Capital Territory, Nigeria</p>
+
+            <p>
+                Email:
+                <a href="mailto:batomny@gmail.com">batomny@gmail.com</a>
+            </p>
+
+            <p>
+                Phone:
+                <a href="tel:+2348068587072">+234 8068587072</a>
+            </p>
+        </div>
+
+        <div class="footer-development">
+            <p>
+                &copy; <span id="currentyear"></span>
+                Abuja Business Chamber
+            </p>
+
+            <p>Batombari Nyienakuna</p>
+            <p>WDD 231</p>
+
+            <p>
+                Last Modified:
+                <span id="lastmodified"></span>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

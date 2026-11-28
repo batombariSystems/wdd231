@@ -1,0 +1,258 @@
+/* =========================================
+   ABUJA BUSINESS CHAMBER DISCOVER PAGE
+========================================= */
+
+.discover-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 15px;
+}
+
+.discover-intro {
+    text-align: center;
+    max-width: 850px;
+    margin: 25px auto 35px;
+}
+
+.discover-intro h2 {
+    color: var(--primary-color);
+    margin-bottom: 12px;
+}
+
+.discover-intro p {
+    line-height: 1.8;
+}
+
+/* VISITOR MESSAGE */
+
+.visitor-message-section {
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 18px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    text-align: center;
+    border-radius: 8px;
+    border-left: 6px solid var(--secondary-color);
+}
+
+.visitor-message-section p {
+    margin: 0;
+    font-weight: 600;
+}
+
+/* SCREEN READER HEADING */
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* DISCOVER GRID - SMALL SCREENS */
+
+.discover-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    grid-template-areas:
+        "aso"
+        "mosque"
+        "christian"
+        "park"
+        "jabi"
+        "crafts"
+        "usuma"
+        "zuma";
+    margin: 30px auto;
+}
+
+.discover-card {
+    background-color: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.10);
+    min-width: 0;
+}
+
+.discover-card h2 {
+    color: var(--primary-color);
+    padding: 15px 15px 5px;
+    font-size: 1.25rem;
+}
+
+.discover-card figure {
+    margin: 0;
+    overflow: hidden;
+}
+
+.discover-card img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.discover-card address {
+    padding: 12px 15px 0;
+    font-style: normal;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.discover-card p {
+    padding: 10px 15px;
+    line-height: 1.7;
+}
+
+.learn-more {
+    margin: 5px 15px 18px;
+    padding: 11px 20px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: 2px solid var(--primary-color);
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.learn-more:hover,
+.learn-more:focus {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    border-color: var(--secondary-color);
+}
+
+/* GRID AREA ASSIGNMENTS */
+
+#aso-rock {
+    grid-area: aso;
+}
+
+#national-mosque {
+    grid-area: mosque;
+}
+
+#christian-centre {
+    grid-area: christian;
+}
+
+#millennium-park {
+    grid-area: park;
+}
+
+#jabi-lake {
+    grid-area: jabi;
+}
+
+#arts-village {
+    grid-area: crafts;
+}
+
+#usuma-dam {
+    grid-area: usuma;
+}
+
+#zuma-rock {
+    grid-area: zuma;
+}
+
+/* =========================================
+   MEDIUM SCREEN: 641px - 1024px
+   THREE-COLUMN NAMED GRID AREAS
+========================================= */
+
+@media screen and (min-width: 641px) and (max-width: 1024px) {
+
+    .discover-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-areas:
+            "aso aso mosque"
+            "christian park park"
+            "jabi crafts usuma"
+            "zuma zuma usuma";
+        gap: 22px;
+    }
+
+    .discover-card img {
+        height: 190px;
+    }
+
+    .discover-card h2 {
+        font-size: 1.15rem;
+    }
+
+    /* HOVER EFFECT - TABLET AND ABOVE */
+
+    .discover-card img {
+        transition: transform 0.4s ease, filter 0.4s ease;
+    }
+
+    .discover-card:hover img {
+        transform: scale(1.04);
+        filter: brightness(0.85);
+    }
+}
+
+/* =========================================
+   LARGE SCREEN: 1025px AND ABOVE
+   FOUR-COLUMN NAMED GRID AREAS
+========================================= */
+
+@media screen and (min-width: 1025px) {
+
+    .discover-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-areas:
+            "aso aso mosque mosque"
+            "aso aso christian park"
+            "jabi crafts crafts usuma"
+            "zuma zuma zuma usuma";
+        gap: 25px;
+    }
+
+    .discover-card img {
+        height: 200px;
+        transition: transform 0.4s ease, filter 0.4s ease;
+    }
+
+    .discover-card:hover img {
+        transform: scale(1.05);
+        filter: brightness(0.82);
+    }
+
+    .discover-card {
+        transition: box-shadow 0.3s ease;
+    }
+
+    .discover-card:hover {
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .discover-intro {
+        margin-bottom: 40px;
+    }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .discover-card,
+    .discover-card img,
+    .learn-more {
+        transition: none;
+    }
+
+    .discover-card:hover img {
+        transform: none;
+    }
+}
