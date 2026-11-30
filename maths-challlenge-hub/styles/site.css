@@ -1,12 +1,38 @@
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap');
 
+/* GENERAL SETTINGS */
+:root {
+    --navy: #17324d;
+    --yellow: #ffd166;
+    --teal: #2A9D8F;
+    --teal-dark: #176B62;
+    --light: #f4f7fb;
+    --white: #ffffff;
+    --dark: #263746;
+    --muted: #607080;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Open Sans', sans-serif;
+    line-height: 1.6;
+    color: var(--dark);
+    background: var(--white);
 }
 
 h1, h2, h3, h4, .logo, button, nav {
     font-family: 'Nunito', sans-serif;
 }
+
 /* GENERAL SETTINGS */
 :root {
     --navy: #17324d;
@@ -179,7 +205,7 @@ nav a.active {
 }
 
 .btn-primary {
-    background: var(--teal);
+    background: var(--teal-dark);
     color: var(--white);
 }
 
