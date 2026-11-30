@@ -1,8 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap');
+
+body {
+    font-family: 'Open Sans', sans-serif;
+}
+
+h1, h2, h3, h4, .logo, button, nav {
+    font-family: 'Nunito', sans-serif;
+}
 /* GENERAL SETTINGS */
 :root {
     --navy: #17324d;
     --yellow: #ffd166;
-    --teal: #187568;
+    --teal: #2A9D8F;
     --light: #f4f7fb;
     --white: #ffffff;
     --dark: #263746;
