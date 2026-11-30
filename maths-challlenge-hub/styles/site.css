@@ -662,3 +662,167 @@ footer {
         font-size: 2rem;
     }
 }
+/* LEARNING RESOURCES PAGE */
+
+.resource-intro {
+    padding: 30px 7% 10px;
+}
+
+.resource-section {
+    padding: 35px 7% 65px;
+}
+
+.resource-controls {
+    max-width: 600px;
+    margin: 25px auto;
+}
+
+.resource-controls label {
+    display: block;
+    color: var(--navy);
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.resource-controls input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #9baab8;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.resource-grid {
+    max-width: 1150px;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.resource-card {
+    background: var(--light);
+    padding: 25px;
+    border-radius: 12px;
+    border-top: 5px solid var(--teal);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.resource-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(23, 50, 77, 0.12);
+}
+
+.resource-icon {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+}
+
+.resource-card h3 {
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.resource-card p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.resource-card .topic-label {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--navy);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.resource-card details {
+    border-top: 1px solid #c6d0d9;
+    padding-top: 12px;
+    margin-top: 12px;
+}
+
+.resource-card summary {
+    color: var(--teal);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.resource-card details p {
+    margin-top: 10px;
+}
+
+.study-tips {
+    background: #f4f7fb;
+    padding: 65px 7%;
+}
+
+.tips-grid {
+    max-width: 1100px;
+    margin: 30px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.tip-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    border-bottom: 4px solid var(--yellow);
+}
+
+.tip-card span {
+    display: inline-block;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--teal);
+    margin-bottom: 10px;
+}
+
+.tip-card h3 {
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.tip-card p {
+    color: var(--muted);
+}
+
+.resource-callout {
+    text-align: center;
+    padding: 65px 7%;
+}
+
+.resource-callout h2 {
+    color: var(--navy);
+    margin-bottom: 12px;
+    font-size: 2rem;
+}
+
+.resource-callout p {
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+@media screen and (max-width: 850px) {
+    .resource-grid,
+    .tips-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 550px) {
+    .resource-grid,
+    .tips-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .resource-section,
+    .study-tips {
+        padding: 40px 6%;
+    }
+}
