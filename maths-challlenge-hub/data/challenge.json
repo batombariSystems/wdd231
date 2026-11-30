@@ -1,0 +1,137 @@
+[
+    {
+        "id": 1,
+        "topic": "Addition",
+        "difficulty": "Easy",
+        "question": "What is 245 + 135?",
+        "options": ["370", "380", "390", "400"],
+        "answer": "380",
+        "explanation": "245 + 135 = 380."
+    },
+    {
+        "id": 2,
+        "topic": "Subtraction",
+        "difficulty": "Easy",
+        "question": "Calculate 800 - 365.",
+        "options": ["425", "435", "445", "455"],
+        "answer": "435",
+        "explanation": "800 - 365 = 435."
+    },
+    {
+        "id": 3,
+        "topic": "Multiplication",
+        "difficulty": "Medium",
+        "question": "What is 24 × 6?",
+        "options": ["124", "134", "144", "154"],
+        "answer": "144",
+        "explanation": "24 × 6 = 144."
+    },
+    {
+        "id": 4,
+        "topic": "Division",
+        "difficulty": "Medium",
+        "question": "What is 144 ÷ 12?",
+        "options": ["10", "11", "12", "13"],
+        "answer": "12",
+        "explanation": "144 ÷ 12 = 12."
+    },
+    {
+        "id": 5,
+        "topic": "Fractions",
+        "difficulty": "Medium",
+        "question": "What is half of 3/4?",
+        "options": ["1/4", "3/8", "1/2", "2/3"],
+        "answer": "3/8",
+        "explanation": "Half of 3/4 is 1/2 × 3/4 = 3/8."
+    },
+    {
+        "id": 6,
+        "topic": "Percentages",
+        "difficulty": "Medium",
+        "question": "What is 25% of 200?",
+        "options": ["25", "40", "50", "75"],
+        "answer": "50",
+        "explanation": "25/100 × 200 = 50."
+    },
+    {
+        "id": 7,
+        "topic": "Geometry",
+        "difficulty": "Easy",
+        "question": "How many sides does a hexagon have?",
+        "options": ["5", "6", "7", "8"],
+        "answer": "6",
+        "explanation": "A hexagon has six sides."
+    },
+    {
+        "id": 8,
+        "topic": "Algebra",
+        "difficulty": "Hard",
+        "question": "If x + 8 = 15, what is x?",
+        "options": ["5", "6", "7", "8"],
+        "answer": "7",
+        "explanation": "Subtract 8 from both sides. x = 15 - 8 = 7."
+    },
+    {
+        "id": 9,
+        "topic": "Time",
+        "difficulty": "Easy",
+        "question": "How many minutes are in 3 hours?",
+        "options": ["120", "150", "180", "200"],
+        "answer": "180",
+        "explanation": "3 × 60 = 180 minutes."
+    },
+    {
+        "id": 10,
+        "topic": "Measurement",
+        "difficulty": "Medium",
+        "question": "How many centimetres are in 5 metres?",
+        "options": ["50", "100", "500", "5000"],
+        "answer": "500",
+        "explanation": "1 metre = 100 centimetres. 5 × 100 = 500."
+    },
+    {
+        "id": 11,
+        "topic": "Averages",
+        "difficulty": "Medium",
+        "question": "Find the mean of 4, 6 and 8.",
+        "options": ["5", "6", "7", "8"],
+        "answer": "6",
+        "explanation": "(4 + 6 + 8) ÷ 3 = 6."
+    },
+    {
+        "id": 12,
+        "topic": "Money",
+        "difficulty": "Medium",
+        "question": "If one pen costs ₦150, how much do 4 pens cost?",
+        "options": ["₦450", "₦500", "₦600", "₦650"],
+        "answer": "₦600",
+        "explanation": "150 × 4 = ₦600."
+    },
+    {
+        "id": 13,
+        "topic": "Number Patterns",
+        "difficulty": "Easy",
+        "question": "What comes next: 3, 6, 9, 12, __?",
+        "options": ["13", "14", "15", "16"],
+        "answer": "15",
+        "explanation": "The pattern increases by 3 each time."
+    },
+    {
+        "id": 14,
+        "topic": "Perimeter",
+        "difficulty": "Hard",
+        "question": "Find the perimeter of a rectangle with length 8 cm and width 5 cm.",
+        "options": ["13 cm", "20 cm", "26 cm", "40 cm"],
+        "answer": "26 cm",
+        "explanation": "Perimeter = 2 × (8 + 5) = 26 cm."
+    },
+    {
+        "id": 15,
+        "topic": "Speed",
+        "difficulty": "Hard",
+        "question": "A car travels 120 km in 2 hours. What is its average speed?",
+        "options": ["40 km/h", "50 km/h", "60 km/h", "80 km/h"],
+        "answer": "60 km/h",
+        "explanation": "Speed = Distance ÷ Time = 120 ÷ 2 = 60 km/h."
+    }
+]

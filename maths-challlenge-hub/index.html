@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Maths Challenge Hub makes mathematics exciting through interactive quizzes, puzzles and fun learning activities for children.">
+    <meta name="author" content="Batombari Nyienakuna">
+    <meta property="og:title" content="Maths Challenge Hub">
+    <meta property="og:description" content="Think, solve, learn and enjoy mathematics!">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#17324d">
+
+    <title>Maths Challenge Hub | Home</title>
+
+    <link rel="stylesheet" href="styles/site.css">
+    <script src="scripts/main.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo" aria-label="Maths Challenge Hub home">
+                <span class="logo-icon">∑</span>
+                <span>Maths Challenge Hub</span>
+            </a>
+
+            <button id="menu-button" class="menu-button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="navigation">
+                ☰
+            </button>
+
+            <nav id="navigation" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="challenges.html">Challenges</a></li>
+                    <li><a href="resources.html">Resources</a></li>
+                    <li><a href="siteplan.html">Site Plan</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">WELCOME TO YOUR MATHEMATICS ADVENTURE!</p>
+
+                <h1>Maths Is Fun When You <span>Make It a Challenge!</span></h1>
+
+                <p>
+                    Welcome to Maths Challenge Hub, where numbers become exciting,
+                    puzzles become adventures and every challenge makes you smarter.
+                    Are you ready to test your mathematical skills?
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="challenges.html" class="btn btn-primary">
+                        Start a Challenge →
+                    </a>
+                    <a href="resources.html" class="btn btn-secondary">
+                        Explore Resources
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-art" aria-label="Mathematics symbols and numbers">
+                <div class="math-circle">
+                    <span class="symbol symbol-one">+</span>
+                    <span class="symbol symbol-two">÷</span>
+                    <span class="symbol symbol-three">×</span>
+                    <span class="symbol symbol-four">−</span>
+                    <div class="math-center">
+                        <span>2 + 3</span>
+                        <strong>= 5</strong>
+                    </div>
+                </div>
+                <p class="art-caption">Think • Calculate • Celebrate!</p>
+            </div>
+        </section>
+
+        <section class="welcome-section">
+            <div class="section-heading">
+                <p class="eyebrow">YOUR LEARNING ADVENTURE</p>
+                <h2>What Would You Like to Explore?</h2>
+                <p>Choose an activity and discover how enjoyable mathematics can be.</p>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>Maths Challenges</h3>
+                    <p>
+                        Test your knowledge with interesting questions,
+                        number puzzles and brain teasers.
+                    </p>
+                    <a href="challenges.html">Explore challenges →</a>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Learning Resources</h3>
+                    <p>
+                        Discover helpful mathematics tips, explanations
+                        and learning materials.
+                    </p>
+                    <a href="resources.html">Explore resources →</a>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Improve Your Skills</h3>
+                    <p>
+                        Practise regularly, learn from your mistakes
+                        and become more confident in mathematics.
+                    </p>
+                    <a href="challenges.html">Start practising →</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="daily-challenge">
+            <div class="daily-content">
+                <p class="eyebrow">CHALLENGE OF THE DAY</p>
+                <h2>Can You Solve This?</h2>
+                <p class="daily-question">
+                    If 5 notebooks cost ₦2,500, how much will 8 notebooks cost
+                    at the same price per notebook?
+                </p>
+
+                <label for="daily-answer">Enter your answer in naira (₦):</label>
+                <div class="answer-row">
+                    <input type="number" id="daily-answer"
+                        placeholder="Your answer"
+                        min="0"
+                        aria-describedby="daily-feedback">
+                    <button type="button" id="check-answer" class="btn btn-primary">
+                        Check Answer
+                    </button>
+                </div>
+
+                <p id="daily-feedback" class="feedback" aria-live="polite"></p>
+            </div>
+        </section>
+
+        <section class="motivation-section">
+            <div class="motivation-icon">🌟</div>
+            <h2>Every Great Mathematician Started Somewhere!</h2>
+            <p>
+                Do not be afraid of difficult questions. Keep practising,
+                keep asking questions and remember that every mistake is
+                an opportunity to learn something new.
+            </p>
+            <a href="challenges.html" class="btn btn-primary">
+                Let's Get Started!
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h2>Maths Challenge Hub</h2>
+                <p>Think • Solve • Learn • Enjoy!</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="challenges.html">Challenges</a>
+                <a href="resources.html">Resources</a>
+                <a href="attributions.html">Attributions</a>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>
+                &copy; <span id="current-year"></span>
+                Maths Challenge Hub | Batombari Nyienakuna
+            </p>
+            <p>WDD231 Individual Project</p>
+        </div>
+    </footer>
+</body>
+</html>
