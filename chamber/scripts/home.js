@@ -1,7 +1,3 @@
-// ========================================
-// MOBILE NAVIGATION
-// ========================================
-
 const menuButton = document.querySelector("#menu-button");
 const navigation = document.querySelector("#navigation");
 
@@ -37,11 +33,6 @@ if (menuButton && navigation) {
     });
 }
 
-
-// ========================================
-// FOOTER DATES
-// ========================================
-
 const currentYear = document.querySelector("#currentyear");
 const lastModified = document.querySelector("#lastmodified");
 
@@ -53,32 +44,16 @@ if (lastModified) {
     lastModified.textContent = document.lastModified;
 }
 
-
-// ========================================
-// WEATHER INFORMATION
-// ========================================
-
-// Replace this with your newly generated OpenWeatherMap API key.
 const apiKey = "a2cb095b6b024d8f5d2d0715d2116f41";
-
 const city = "Abuja";
 const country = "NG";
 
 const currentWeatherContainer = document.querySelector("#weather-current");
 const forecastContainer = document.querySelector("#weather-forecast");
-
 const weatherBaseURL = "https://api.openweathermap.org/data/2.5";
 
-
-// Display current weather
 async function getCurrentWeather() {
     if (!currentWeatherContainer) return;
-
-    if (!apiKey || apiKey === "PASTE_YOUR_NEW_API_KEY_HERE") {
-        currentWeatherContainer.innerHTML =
-            "<p>Weather information is temporarily unavailable. Please configure the weather API key.</p>";
-        return;
-    }
 
     const url =
         `${weatherBaseURL}/weather?q=${city},${country}` +
@@ -96,8 +71,7 @@ async function getCurrentWeather() {
         const temperature = Math.round(data.main.temp);
         const feelsLike = Math.round(data.main.feels_like);
         const description = data.weather[0].description;
-        const icon = data.weather[0].icon;
-        const iconURL = `https://openweathermap.org/img/wn/${icon}@2x.png`;
+        const iconURL = `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`;
 
         currentWeatherContainer.innerHTML = `
             <div class="current-weather">
@@ -117,16 +91,8 @@ async function getCurrentWeather() {
     }
 }
 
-
-// Display a three-day forecast
 async function getWeatherForecast() {
     if (!forecastContainer) return;
-
-    if (!apiKey || apiKey === "PASTE_YOUR_NEW_API_KEY_HERE") {
-        forecastContainer.innerHTML =
-            "<p>Forecast information is temporarily unavailable.</p>";
-        return;
-    }
 
     const url =
         `${weatherBaseURL}/forecast?q=${city},${country}` +
@@ -141,7 +107,6 @@ async function getWeatherForecast() {
 
         const data = await response.json();
 
-        // Use Abuja's local date when grouping forecast entries.
         const abujaDate = new Intl.DateTimeFormat("en-CA", {
             timeZone: "Africa/Lagos",
             year: "numeric",
@@ -155,14 +120,12 @@ async function getWeatherForecast() {
         data.list.forEach((item) => {
             const date = abujaDate.format(new Date(item.dt * 1000));
 
-            // Skip today's forecast and keep one forecast per future day.
             if (date !== today && !dailyForecasts.has(date)) {
                 dailyForecasts.set(date, item);
             }
         });
 
-        const forecastDays = Array.from(dailyForecasts.entries())
-            .slice(0, 3);
+        const forecastDays = Array.from(dailyForecasts.entries()).slice(0, 3);
 
         if (forecastDays.length === 0) {
             throw new Error("No future forecast data was returned.");
@@ -173,8 +136,7 @@ async function getWeatherForecast() {
         forecastDays.forEach(([date, item]) => {
             const temperature = Math.round(item.main.temp);
             const description = item.weather[0].description;
-            const icon = item.weather[0].icon;
-            const iconURL = `https://openweathermap.org/img/wn/${icon}@2x.png`;
+            const iconURL = `https://openweathermap.org/img/wn/${item.weather[0].icon}@2x.png`;
 
             const formattedDate = new Date(`${date}T12:00:00`).toLocaleDateString(
                 "en-GB",
@@ -198,18 +160,12 @@ async function getWeatherForecast() {
 
             forecastContainer.appendChild(card);
         });
-
     } catch (error) {
         console.error("Forecast error:", error);
         forecastContainer.innerHTML =
             "<p>Unable to load the three-day forecast. Please try again later.</p>";
     }
 }
-
-
-// ========================================
-// BUSINESS SPOTLIGHTS
-// ========================================
 
 async function getBusinessSpotlights() {
     const spotlightContainer = document.querySelector("#spotlight-container");
@@ -225,11 +181,6 @@ async function getBusinessSpotlights() {
 
         const members = await response.json();
 
-        if (!Array.isArray(members)) {
-            throw new Error("The members.json file must contain an array.");
-        }
-
-        // Membership 2 = Silver; Membership 3 = Gold.
         const eligibleMembers = members.filter((member) => {
             const level = Number(member.membership);
             return level === 2 || level === 3;
@@ -241,7 +192,6 @@ async function getBusinessSpotlights() {
             return;
         }
 
-        // Shuffle the eligible members.
         const shuffledMembers = [...eligibleMembers];
 
         for (let i = shuffledMembers.length - 1; i > 0; i--) {
@@ -250,7 +200,6 @@ async function getBusinessSpotlights() {
                 [shuffledMembers[j], shuffledMembers[i]];
         }
 
-        // Display up to three random businesses.
         const selectedMembers = shuffledMembers.slice(0, 3);
 
         spotlightContainer.innerHTML = "";
@@ -267,7 +216,6 @@ async function getBusinessSpotlights() {
             image.height = 120;
 
             image.addEventListener("error", () => {
-                image.alt = `${member.name} image unavailable`;
                 image.hidden = true;
             });
 
@@ -313,18 +261,12 @@ async function getBusinessSpotlights() {
 
             spotlightContainer.appendChild(card);
         });
-
     } catch (error) {
         console.error("Business spotlight error:", error);
         spotlightContainer.innerHTML =
             "<p>Business spotlights are currently unavailable. Please try again later.</p>";
     }
 }
-
-
-// ========================================
-// RUN HOMEPAGE FUNCTIONS
-// ========================================
 
 getCurrentWeather();
 getWeatherForecast();

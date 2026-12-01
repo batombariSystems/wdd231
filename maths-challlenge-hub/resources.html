@@ -1,189 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Explore mathematics learning resources, revision tips and useful study materials at Maths Challenge Hub.">
-    <meta name="author" content="Batombari Nyienakuna">
-
-    <meta property="og:title" content="Maths Learning Resources | Maths Challenge Hub">
-    <meta property="og:description" content="Discover helpful mathematics tips and learning resources.">
-    <meta property="og:type" content="website">
-
-    <title>Learning Resources | Maths Challenge Hub</title>
-
-    <link rel="stylesheet" href="styles/site.css">
-    <script src="scripts/main.js" defer></script>
-    <script src="scripts/resources.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning Resources | Maths Challenge Hub</title>
+  <meta name="description" content="Helpful maths learning tips and study strategies for primary school learners, parents and teachers.">
+  <meta name="author" content="Batombari Nyienakuna">
+  <meta property="og:title" content="Learning Resources | Maths Challenge Hub">
+  <meta property="og:description" content="Simple strategies to make maths practice more effective and enjoyable.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://batombarisystems.github.io/wdd231/maths-challenge-hub/resources.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/site.css">
+  <script type="module" src="scripts/resources.js"></script>
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">＋</span>
+        <span>Maths Challenge Hub<small>Think • Solve • Learn • Enjoy!</small></span>
+      </a>
+      <button class="menu-button" id="menu-button" type="button"
+        aria-label="Open navigation menu" aria-expanded="false" aria-controls="navigation">☰</button>
+      <nav id="navigation" class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="challenges.html">Challenges</a>
+        <a class="active" aria-current="page" href="resources.html">Learning Resources</a>
+      </nav>
+    </div>
+  </header>
 
-    <header>
-        <div class="header-container">
-
-            <a href="index.html" class="logo">
-                <span class="logo-icon">∑</span>
-                <span>Maths Challenge Hub</span>
-            </a>
-
-            <button id="menu-button"
-                class="menu-button"
-                aria-label="Open navigation menu"
-                aria-expanded="false"
-                aria-controls="navigation">
-                ☰
-            </button>
-
-            <nav id="navigation" aria-label="Main navigation">
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="challenges.html">Challenges</a></li>
-                    <li><a href="resources.html" class="active">Resources</a></li>
-                    <li><a href="siteplan.html">Site Plan</a></li>
-                </ul>
-            </nav>
-
-        </div>
+  <main id="main" class="page-main">
+    <header class="page-heading">
+      <p class="eyebrow">Small steps lead to big progress</p>
+      <h1>Learning Resources</h1>
+      <p>Use these simple ideas to make your maths practice more focused and enjoyable.</p>
     </header>
 
-    <main>
-
-        <section class="page-banner">
-            <h1>Mathematics Learning Resources</h1>
-            <p>
-                Learn something new every day!
-                Explore helpful tips and discover the joy of mathematics.
-            </p>
-        </section>
-
-        <section class="resource-intro">
-            <div class="section-heading">
-                <p class="eyebrow">LEARN SMARTER</p>
-                <h2>Grow Your Mathematical Skills</h2>
-                <p>
-                    Mathematics becomes easier when you understand
-                    the concepts and practise regularly.
-                </p>
-            </div>
-        </section>
-
-        <section class="resource-section">
-
-            <div class="section-heading">
-                <h2>Explore Learning Topics</h2>
-                <p>Select a topic to discover helpful mathematics notes.</p>
-            </div>
-
-            <div class="resource-controls">
-                <label for="resource-search">Search learning topics</label>
-                <input type="search"
-                    id="resource-search"
-                    placeholder="Search for fractions, algebra, geometry...">
-            </div>
-
-            <div id="resource-container" class="resource-grid">
-                <p>Loading learning resources...</p>
-            </div>
-
-        </section>
-
-        <section class="study-tips">
-
-            <div class="section-heading">
-                <p class="eyebrow">BECOME A MATHS CHAMPION</p>
-                <h2>Five Tips for Learning Mathematics</h2>
-            </div>
-
-            <div class="tips-grid">
-
-                <article class="tip-card">
-                    <span>01</span>
-                    <h3>Practise Every Day</h3>
-                    <p>
-                        Spend a little time solving mathematics
-                        questions daily.
-                    </p>
-                </article>
-
-                <article class="tip-card">
-                    <span>02</span>
-                    <h3>Understand the Steps</h3>
-                    <p>
-                        Do not just memorise answers.
-                        Understand how you arrive at them.
-                    </p>
-                </article>
-
-                <article class="tip-card">
-                    <span>03</span>
-                    <h3>Ask Questions</h3>
-                    <p>
-                        When you are confused, ask your teacher
-                        or a classmate for help.
-                    </p>
-                </article>
-
-                <article class="tip-card">
-                    <span>04</span>
-                    <h3>Learn from Mistakes</h3>
-                    <p>
-                        Mistakes are opportunities to discover
-                        better ways of solving problems.
-                    </p>
-                </article>
-
-                <article class="tip-card">
-                    <span>05</span>
-                    <h3>Challenge Yourself</h3>
-                    <p>
-                        Try different types of questions and
-                        gradually increase the difficulty.
-                    </p>
-                </article>
-
-            </div>
-        </section>
-
-        <section class="resource-callout">
-            <h2>Ready to Test What You Have Learned?</h2>
-            <p>
-                Put your knowledge into practice with our
-                exciting mathematics challenges.
-            </p>
-            <a href="challenges.html" class="btn btn-primary">
-                Take a Maths Challenge →
-            </a>
-        </section>
-
-    </main>
-
-    <footer>
-
-        <div class="footer-content">
-            <div>
-                <h2>Maths Challenge Hub</h2>
-                <p>Think • Solve • Learn • Enjoy!</p>
-            </div>
-
-            <div class="footer-links">
-                <a href="index.html">Home</a>
-                <a href="challenges.html">Challenges</a>
-                <a href="resources.html">Resources</a>
-                <a href="attributions.html">Attributions</a>
-            </div>
+    <section class="resource-list">
+      <article class="resource-row">
+        <span class="resource-number">01</span>
+        <div>
+          <h2>Practise a little every day</h2>
+          <p>Short, regular practice helps you remember what you learn. Try five to ten questions at a time and take a short break when you need one.</p>
         </div>
-
-        <div class="copyright">
-            <p>
-                &copy; <span id="current-year"></span>
-                Maths Challenge Hub | Batombari Nyienakuna
-            </p>
-            <p>WDD231 Individual Project</p>
+      </article>
+      <article class="resource-row">
+        <span class="resource-number">02</span>
+        <div>
+          <h2>Show your working</h2>
+          <p>Write down the steps you take. If an answer is incorrect, your working can help you find where you made a mistake.</p>
         </div>
+      </article>
+      <article class="resource-row">
+        <span class="resource-number">03</span>
+        <div>
+          <h2>Use objects and drawings</h2>
+          <p>Counters, number lines, shapes and quick sketches can make abstract ideas easier to understand.</p>
+        </div>
+      </article>
+      <article class="resource-row">
+        <span class="resource-number">04</span>
+        <div>
+          <h2>Explain your thinking</h2>
+          <p>Tell someone how you reached an answer. Explaining a method is a good way to check that you understand it.</p>
+        </div>
+      </article>
+    </section>
 
-    </footer>
+    <section class="feedback-section" id="feedback">
+      <div>
+        <p class="eyebrow">Help us improve</p>
+        <h2>Share your feedback</h2>
+        <p>Tell us which topics you enjoy or what you would like to see on the Hub.</p>
+      </div>
+      <form class="feedback-form" action="form-action.html" method="get">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
 
+        <label for="role">I am a…</label>
+        <select id="role" name="role" required>
+          <option value="">Choose one</option>
+          <option>Learner</option>
+          <option>Parent</option>
+          <option>Teacher</option>
+        </select>
+
+        <label for="topic">Favourite maths topic</label>
+        <input id="topic" name="topic" type="text" required>
+
+        <label for="message">Your feedback</label>
+        <textarea id="message" name="message" rows="4" required></textarea>
+
+        <button class="button button-primary" type="submit">Send feedback</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <a class="footer-brand" href="index.html">Maths Challenge Hub</a>
+        <p>Think • Solve • Learn • Enjoy!</p>
+      </div>
+      <div class="footer-links">
+        <a href="siteplan.html">Site Plan</a>
+        <a href="attributions.html">Attributions</a>
+        <a href="#feedback">Feedback</a>
+      </div>
+      <p class="copyright">© <span id="currentyear"></span> Maths Challenge Hub · Last updated: <span id="lastmodified"></span></p>
+      <p class="video-note">Project demonstration video link will be added before submission.</p>
+    </div>
+  </footer>
 </body>
 </html>

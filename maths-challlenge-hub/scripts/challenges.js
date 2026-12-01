@@ -1,164 +1,199 @@
-const challengeContainer = document.querySelector("#challenge-container");
-const searchInput = document.querySelector("#search-input");
-const topicFilter = document.querySelector("#topic-filter");
-const difficultyFilter = document.querySelector("#difficulty-filter");
-const questionCount = document.querySelector("#question-count");
+import {
+    getCompletedChallenges,
+    saveCompletedChallenge
+} from "./storage.js";
 
-const answerDialog = document.querySelector("#answer-dialog");
-const dialogResult = document.querySelector("#dialog-result");
-const dialogAnswer = document.querySelector("#dialog-answer");
-const dialogExplanation = document.querySelector("#dialog-explanation");
+const list = document.querySelector("#challenge-list");
+const searchInput = document.querySelector("#search-challenges");
+const topicFilter = document.querySelector("#topic-filter");
+const levelFilter = document.querySelector("#level-filter");
+const resultsCount = document.querySelector("#results-count");
+const dialog = document.querySelector("#challenge-dialog");
 const closeDialog = document.querySelector("#close-dialog");
+const completeButton = document.querySelector("#complete-challenge");
 
 let challenges = [];
+let activeChallenge = null;
+
+const year = document.querySelector("#currentyear");
+const modified = document.querySelector("#lastmodified");
+
+if (year) {
+    year.textContent = new Date().getFullYear();
+}
+
+if (modified) {
+    modified.textContent = document.lastModified;
+}
+
+const menuButton = document.querySelector("#menu-button");
+const navigation = document.querySelector("#navigation");
+
+if (menuButton && navigation) {
+    menuButton.addEventListener("click", () => {
+        const open = navigation.classList.toggle("open");
+
+        menuButton.setAttribute("aria-expanded", String(open));
+        menuButton.setAttribute(
+            "aria-label",
+            open ? "Close navigation menu" : "Open navigation menu"
+        );
+        menuButton.textContent = open ? "×" : "☰";
+    });
+}
 
 async function loadChallenges() {
     try {
         const response = await fetch("data/challenges.json");
 
         if (!response.ok) {
-            throw new Error("Unable to retrieve challenges.");
+            throw new Error(`Could not load challenges: ${response.status}`);
         }
 
         challenges = await response.json();
 
-        populateTopics();
-        displayChallenges(challenges);
+        const topics = [...new Set(
+            challenges.map((item) => item.topic)
+        )].sort();
+
+        topics.forEach((topic) => {
+            const option = document.createElement("option");
+            option.value = topic;
+            option.textContent = topic;
+            topicFilter.appendChild(option);
+        });
+
+        const requestedTopic =
+            new URLSearchParams(window.location.search).get("topic");
+
+        if (requestedTopic && topics.includes(requestedTopic)) {
+            topicFilter.value = requestedTopic;
+        }
+
+        renderChallenges();
     } catch (error) {
-        challengeContainer.textContent =
-            "Sorry, the challenges could not be loaded. Please try again.";
         console.error(error);
+        list.innerHTML = `
+            <p class="empty-state">
+                The challenges could not be loaded.
+                Please refresh the page and try again.
+            </p>
+        `;
+        resultsCount.textContent = "Challenges unavailable";
     }
 }
 
-function populateTopics() {
-    const topics = [...new Set(challenges.map(item => item.topic))];
+function renderChallenges() {
+    const search = searchInput.value.trim().toLowerCase();
+    const topic = topicFilter.value;
+    const level = levelFilter.value;
 
-    topics.sort().forEach(topic => {
-        const option = document.createElement("option");
-        option.value = topic;
-        option.textContent = topic;
-        topicFilter.appendChild(option);
+    const filtered = challenges.filter((item) => {
+        const matchesSearch =
+            `${item.title} ${item.topic} ${item.question}`
+                .toLowerCase()
+                .includes(search);
+
+        return matchesSearch &&
+            (topic === "all" || item.topic === topic) &&
+            (level === "all" || item.level === level);
+    });
+
+    const completed = getCompletedChallenges();
+
+    resultsCount.textContent =
+        `${filtered.length} of ${challenges.length} challenges`;
+
+    list.innerHTML = filtered.map((item) => `
+        <article class="challenge-card">
+            <div class="card-topline">
+                <span class="tag">${item.topic}</span>
+                <span class="level level-${item.level.toLowerCase()}">
+                    ${item.level}
+                </span>
+            </div>
+            <h2>${item.title}</h2>
+            <p>${item.question}</p>
+            <div class="card-bottom">
+                <span class="card-id">
+                    Challenge ${String(item.id).padStart(2, "0")}
+                </span>
+                <button class="text-button" type="button"
+                    data-challenge="${item.id}">
+                    Open challenge →
+                </button>
+            </div>
+            ${completed.includes(item.id)
+                ? "<p class='completed-label'>✓ Completed</p>"
+                : ""}
+        </article>
+    `).join("");
+
+    list.querySelectorAll("[data-challenge]").forEach((button) => {
+        button.addEventListener("click", () => {
+            openChallenge(Number(button.dataset.challenge));
+        });
     });
 }
 
-function displayChallenges(items) {
-    challengeContainer.innerHTML = "";
+function openChallenge(id) {
+    activeChallenge = challenges.find((item) => item.id === id);
 
-    questionCount.textContent =
-        `${items.length} mathematics challenge(s) available.`;
-
-    if (items.length === 0) {
-        challengeContainer.textContent =
-            "No questions found. Try another search.";
+    if (!activeChallenge) {
         return;
     }
 
-    items.forEach(item => {
-        const article = document.createElement("article");
-        article.className = "challenge-card";
+    document.querySelector("#dialog-topic").textContent =
+        `${activeChallenge.topic} · ${activeChallenge.level}`;
 
-        const heading = document.createElement("h3");
-        heading.textContent = `${item.id}. ${item.topic}`;
+    document.querySelector("#dialog-title").textContent =
+        activeChallenge.title;
 
-        const level = document.createElement("span");
-        level.className = "level";
-        level.textContent = item.difficulty;
+    document.querySelector("#dialog-question").textContent =
+        activeChallenge.question;
 
-        const question = document.createElement("p");
-        question.textContent = item.question;
+    document.querySelector("#dialog-hint").textContent =
+        activeChallenge.hint;
 
-        const fieldset = document.createElement("fieldset");
-        const legend = document.createElement("legend");
-        legend.textContent = "Choose your answer:";
+    document.querySelector("#dialog-answer").textContent =
+        activeChallenge.answer;
 
-        fieldset.appendChild(legend);
+    const isCompleted = getCompletedChallenges().includes(id);
 
-        item.options.forEach((option, index) => {
-            const label = document.createElement("label");
-            const radio = document.createElement("input");
+    completeButton.textContent = isCompleted
+        ? "Completed ✓"
+        : "Mark as completed";
 
-            radio.type = "radio";
-            radio.name = `question-${item.id}`;
-            radio.value = option;
+    completeButton.disabled = isCompleted;
 
-            label.appendChild(radio);
-            label.append(` ${option}`);
-            fieldset.appendChild(label);
-        });
-
-        const button = document.createElement("button");
-        button.className = "btn btn-primary check-question";
-        button.type = "button";
-        button.textContent = "Check Answer";
-
-        button.addEventListener("click", () => {
-            const selected = article.querySelector(
-                `input[name="question-${item.id}"]:checked`
-            );
-
-            if (!selected) {
-                dialogResult.textContent = "Choose an Answer";
-                dialogAnswer.textContent =
-                    "Please select an option before checking.";
-                dialogExplanation.textContent = "";
-                answerDialog.showModal();
-                return;
-            }
-
-            const correct = selected.value === item.answer;
-
-            dialogResult.textContent = correct
-                ? "Excellent! Correct Answer! 🎉"
-                : "Good Try! Keep Learning!";
-
-            dialogAnswer.textContent = correct
-                ? `Your answer, ${item.answer}, is correct!`
-                : `The correct answer is ${item.answer}.`;
-
-            dialogExplanation.textContent = item.explanation;
-
-            answerDialog.showModal();
-        });
-
-        article.append(heading, level, question, fieldset, button);
-        challengeContainer.appendChild(article);
-    });
+    dialog.showModal();
 }
 
-function filterChallenges() {
-    const searchTerm = searchInput.value.toLowerCase();
-    const selectedTopic = topicFilter.value;
-    const selectedDifficulty = difficultyFilter.value;
+searchInput.addEventListener("input", renderChallenges);
+topicFilter.addEventListener("change", renderChallenges);
+levelFilter.addEventListener("change", renderChallenges);
 
-    const filtered = challenges.filter(item => {
-        const matchesSearch =
-            item.topic.toLowerCase().includes(searchTerm) ||
-            item.question.toLowerCase().includes(searchTerm);
+closeDialog.addEventListener("click", () => {
+    dialog.close();
+});
 
-        const matchesTopic =
-            selectedTopic === "all" || item.topic === selectedTopic;
+dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) {
+        dialog.close();
+    }
+});
 
-        const matchesDifficulty =
-            selectedDifficulty === "all" ||
-            item.difficulty === selectedDifficulty;
+completeButton.addEventListener("click", () => {
+    if (!activeChallenge) {
+        return;
+    }
 
-        return matchesSearch && matchesTopic && matchesDifficulty;
-    });
+    saveCompletedChallenge(activeChallenge.id);
 
-    displayChallenges(filtered);
-}
+    completeButton.textContent = "Completed ✓";
+    completeButton.disabled = true;
 
-if (searchInput && topicFilter && difficultyFilter) {
-    searchInput.addEventListener("input", filterChallenges);
-    topicFilter.addEventListener("change", filterChallenges);
-    difficultyFilter.addEventListener("change", filterChallenges);
-}
-
-if (closeDialog && answerDialog) {
-    closeDialog.addEventListener("click", () => {
-        answerDialog.close();
-    });
-}
+    renderChallenges();
+});
 
 loadChallenges();

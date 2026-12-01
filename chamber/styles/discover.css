@@ -1,7 +1,3 @@
-/* =========================================
-   ABUJA BUSINESS CHAMBER DISCOVER PAGE
-========================================= */
-
 .discover-main {
     max-width: 1200px;
     margin: 0 auto;
@@ -23,8 +19,6 @@
     line-height: 1.8;
 }
 
-/* VISITOR MESSAGE */
-
 .visitor-message-section {
     max-width: 850px;
     margin: 20px auto;
@@ -41,8 +35,6 @@
     font-weight: 600;
 }
 
-/* SCREEN READER HEADING */
-
 .visually-hidden {
     position: absolute;
     width: 1px;
@@ -54,8 +46,6 @@
     white-space: nowrap;
     border: 0;
 }
-
-/* DISCOVER GRID - SMALL SCREENS */
 
 .discover-grid {
     display: grid;
@@ -132,8 +122,6 @@
     border-color: var(--secondary-color);
 }
 
-/* GRID AREA ASSIGNMENTS */
-
 #aso-rock {
     grid-area: aso;
 }
@@ -166,13 +154,7 @@
     grid-area: zuma;
 }
 
-/* =========================================
-   MEDIUM SCREEN: 641px - 1024px
-   THREE-COLUMN NAMED GRID AREAS
-========================================= */
-
 @media screen and (min-width: 641px) and (max-width: 1024px) {
-
     .discover-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         grid-template-areas:
@@ -185,16 +167,11 @@
 
     .discover-card img {
         height: 190px;
+        transition: transform 0.4s ease, filter 0.4s ease;
     }
 
     .discover-card h2 {
         font-size: 1.15rem;
-    }
-
-    /* HOVER EFFECT - TABLET AND ABOVE */
-
-    .discover-card img {
-        transition: transform 0.4s ease, filter 0.4s ease;
     }
 
     .discover-card:hover img {
@@ -203,13 +180,7 @@
     }
 }
 
-/* =========================================
-   LARGE SCREEN: 1025px AND ABOVE
-   FOUR-COLUMN NAMED GRID AREAS
-========================================= */
-
 @media screen and (min-width: 1025px) {
-
     .discover-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         grid-template-areas:
@@ -242,8 +213,6 @@
         margin-bottom: 40px;
     }
 }
-
-/* REDUCED MOTION ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
     .discover-card,

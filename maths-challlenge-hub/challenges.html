@@ -1,111 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Practise mathematics with fun interactive quizzes and challenges at Maths Challenge Hub.">
-    <meta name="author" content="Batombari Nyienakuna">
-    <title>Maths Challenges | Maths Challenge Hub</title>
-    <link rel="stylesheet" href="styles/site.css">
-    <script src="scripts/main.js" defer></script>
-    <script src="scripts/challenges.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maths Challenges | Maths Challenge Hub</title>
+  <meta name="description" content="Choose from maths challenges in multiplication, fractions, geometry, measurement, statistics and more.">
+  <meta name="author" content="Batombari Nyienakuna">
+  <meta property="og:title" content="Maths Challenges | Maths Challenge Hub">
+  <meta property="og:description" content="Choose a question, think it through and build your maths confidence.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://batombarisystems.github.io/wdd231/maths-challenge-hub/challenges.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/site.css">
+  <script type="module" src="scripts/challenges.js"></script>
 </head>
 <body>
-    <header>
-        <div class="header-container">
-            <a href="index.html" class="logo">
-                <span class="logo-icon">∑</span>
-                <span>Maths Challenge Hub</span>
-            </a>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">＋</span>
+        <span>Maths Challenge Hub<small>Think • Solve • Learn • Enjoy!</small></span>
+      </a>
+      <button class="menu-button" id="menu-button" type="button"
+        aria-label="Open navigation menu" aria-expanded="false" aria-controls="navigation">☰</button>
+      <nav id="navigation" class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a class="active" aria-current="page" href="challenges.html">Challenges</a>
+        <a href="resources.html">Learning Resources</a>
+      </nav>
+    </div>
+  </header>
 
-            <button id="menu-button" class="menu-button"
-                aria-label="Open navigation menu"
-                aria-expanded="false"
-                aria-controls="navigation">☰</button>
-
-            <nav id="navigation" aria-label="Main navigation">
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="challenges.html" class="active">Challenges</a></li>
-                    <li><a href="resources.html">Resources</a></li>
-                    <li><a href="siteplan.html">Site Plan</a></li>
-                </ul>
-            </nav>
-        </div>
+  <main id="main" class="page-main">
+    <header class="page-heading">
+      <p class="eyebrow">Pick a puzzle and give it a go</p>
+      <h1>Maths Challenges</h1>
+      <p>Choose a topic or difficulty. Open any card to see the question, hint and answer.</p>
     </header>
 
-    <main>
-        <section class="page-banner">
-            <h1>Mathematics Challenges</h1>
-            <p>Put on your thinking cap! Choose a topic and test your skills.</p>
-        </section>
+    <section class="challenge-tools" aria-label="Challenge filters">
+      <label for="search-challenges">Search challenges</label>
+      <input id="search-challenges" type="search" placeholder="Search by title or topic">
+      <label for="topic-filter">Topic</label>
+      <select id="topic-filter"><option value="all">All topics</option></select>
+      <label for="level-filter">Difficulty</label>
+      <select id="level-filter">
+        <option value="all">All levels</option>
+        <option>Easy</option>
+        <option>Medium</option>
+        <option>Hard</option>
+      </select>
+      <p id="results-count" class="results-count" aria-live="polite">Loading challenges…</p>
+    </section>
 
-        <section class="challenge-section">
-            <div class="section-heading">
-                <h2>Choose Your Challenge</h2>
-                <p>Search for questions or filter by topic and difficulty.</p>
-            </div>
+    <section id="challenge-list" class="challenge-grid" aria-live="polite">
+      <p>Loading challenges…</p>
+    </section>
 
-            <div class="filters">
-                <label for="search-input">Search questions</label>
-                <input type="search" id="search-input"
-                    placeholder="Search mathematics topics...">
+    <dialog id="challenge-dialog" class="challenge-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-top">
+        <p class="eyebrow" id="dialog-topic"></p>
+        <button class="dialog-close" id="close-dialog" type="button" aria-label="Close challenge">×</button>
+      </div>
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-question" class="dialog-question"></p>
+      <details class="hint-box">
+        <summary>Need a hint?</summary>
+        <p id="dialog-hint"></p>
+      </details>
+      <div class="answer-box">
+        <p><strong>Answer:</strong> <span id="dialog-answer"></span></p>
+      </div>
+      <button class="button button-primary" id="complete-challenge" type="button">Mark as completed</button>
+    </dialog>
+  </main>
 
-                <label for="topic-filter">Choose a topic</label>
-                <select id="topic-filter">
-                    <option value="all">All Topics</option>
-                </select>
-
-                <label for="difficulty-filter">Choose difficulty</label>
-                <select id="difficulty-filter">
-                    <option value="all">All Levels</option>
-                    <option value="Easy">Easy</option>
-                    <option value="Medium">Medium</option>
-                    <option value="Hard">Hard</option>
-                </select>
-            </div>
-
-            <p id="question-count" aria-live="polite"></p>
-
-            <div id="challenge-container" class="challenge-grid">
-                <p>Loading mathematics challenges...</p>
-            </div>
-        </section>
-
-        <dialog id="answer-dialog">
-            <div class="dialog-content">
-                <h2 id="dialog-result">Your Result</h2>
-                <p id="dialog-answer"></p>
-                <p id="dialog-explanation"></p>
-                <button id="close-dialog" class="btn btn-primary">
-                    Continue
-                </button>
-            </div>
-        </dialog>
-
-        <section class="motivation-section">
-            <h2>Keep Practising!</h2>
-            <p>Every question you attempt brings you one step closer to becoming a mathematics champion.</p>
-        </section>
-    </main>
-
-    <footer>
-        <div class="footer-content">
-            <div>
-                <h2>Maths Challenge Hub</h2>
-                <p>Think • Solve • Learn • Enjoy!</p>
-            </div>
-            <div class="footer-links">
-                <a href="index.html">Home</a>
-                <a href="challenges.html">Challenges</a>
-                <a href="resources.html">Resources</a>
-                <a href="attributions.html">Attributions</a>
-            </div>
-        </div>
-        <div class="copyright">
-            <p>&copy; <span id="current-year"></span> Maths Challenge Hub | Batombari Nyienakuna</p>
-            <p>WDD231 Individual Project</p>
-        </div>
-    </footer>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <a class="footer-brand" href="index.html">Maths Challenge Hub</a>
+        <p>Think • Solve • Learn • Enjoy!</p>
+      </div>
+      <div class="footer-links">
+        <a href="siteplan.html">Site Plan</a>
+        <a href="attributions.html">Attributions</a>
+        <a href="resources.html#feedback">Feedback</a>
+      </div>
+      <p class="copyright">© <span id="currentyear"></span> Maths Challenge Hub · Last updated: <span id="lastmodified"></span></p>
+      <p class="video-note">Project demonstration video link will be added before submission.</p>
+    </div>
+  </footer>
 </body>
 </html>

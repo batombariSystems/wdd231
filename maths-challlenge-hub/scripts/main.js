@@ -1,57 +1,69 @@
-// MOBILE NAVIGATION
+import {
+    getCompletedChallenges,
+    getLearnerName,
+    saveLearnerName
+} from "./storage.js";
+
 const menuButton = document.querySelector("#menu-button");
 const navigation = document.querySelector("#navigation");
 
 if (menuButton && navigation) {
     menuButton.addEventListener("click", () => {
-        const isOpen = navigation.classList.toggle("open");
+        const open = navigation.classList.toggle("open");
 
-        menuButton.setAttribute("aria-expanded", isOpen);
+        menuButton.setAttribute("aria-expanded", String(open));
         menuButton.setAttribute(
             "aria-label",
-            isOpen ? "Close navigation menu" : "Open navigation menu"
+            open ? "Close navigation menu" : "Open navigation menu"
         );
+        menuButton.textContent = open ? "×" : "☰";
+    });
 
-        menuButton.textContent = isOpen ? "✕" : "☰";
+    navigation.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+            navigation.classList.remove("open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Open navigation menu");
+            menuButton.textContent = "☰";
+        });
     });
 }
 
-// AUTOMATIC FOOTER YEAR
-const currentYear = document.querySelector("#current-year");
+const year = document.querySelector("#currentyear");
+const modified = document.querySelector("#lastmodified");
 
-if (currentYear) {
-    currentYear.textContent = new Date().getFullYear();
+if (year) {
+    year.textContent = new Date().getFullYear();
 }
 
-// DAILY MATHEMATICS CHALLENGE
-const checkButton = document.querySelector("#check-answer");
-const answerInput = document.querySelector("#daily-answer");
-const feedback = document.querySelector("#daily-feedback");
+if (modified) {
+    modified.textContent = document.lastModified;
+}
 
-if (checkButton && answerInput && feedback) {
-    checkButton.addEventListener("click", () => {
-        const answer = Number(answerInput.value);
+const completedCount = document.querySelector("#completed-count");
 
-        if (answerInput.value.trim() === "") {
-            feedback.textContent = "Please enter your answer first.";
-            feedback.style.color = "#a33b20";
-            return;
-        }
+if (completedCount) {
+    completedCount.textContent = getCompletedChallenges().length;
+}
 
-        if (!Number.isFinite(answer) || answer < 0) {
-            feedback.textContent = "Please enter a valid positive amount.";
-            feedback.style.color = "#a33b20";
-            return;
-        }
+const nameInput = document.querySelector("#learner-name");
+const welcomeMessage = document.querySelector("#welcome-message");
 
-        if (answer === 4000) {
-            feedback.textContent =
-                "Excellent! 🎉 Correct! One notebook costs ₦500, so 8 cost ₦4,000.";
-            feedback.style.color = "#187568";
-        } else {
-            feedback.textContent =
-                "Not quite! Divide ₦2,500 by 5 first, then multiply your answer by 8. Try again!";
-            feedback.style.color = "#a33b20";
+if (nameInput) {
+    nameInput.value = getLearnerName();
+
+    if (nameInput.value && welcomeMessage) {
+        welcomeMessage.textContent =
+            `Welcome back, ${nameInput.value}! Keep practising.`;
+    }
+
+    nameInput.addEventListener("change", () => {
+        saveLearnerName(nameInput.value);
+
+        if (welcomeMessage) {
+            welcomeMessage.textContent = nameInput.value.trim()
+                ? `Welcome, ${nameInput.value.trim()}! Your progress is saved on this device.`
+                : "Your progress is saved on this device.";
         }
     });
 }
