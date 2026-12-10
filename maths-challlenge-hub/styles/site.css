@@ -11,7 +11,7 @@
     --radius: 12px;
 }
 
-/* 2. GENERAL RESET */
+/* GENERAL RESET */
 * {
     box-sizing: border-box;
 }
@@ -74,7 +74,7 @@ p {
     margin-top: 0;
 }
 
-/* 3. HEADER AND NAVIGATION */
+/* HEADER AND NAVIGATION */
 .site-header {
     background-color: var(--navy);
     color: var(--white);
@@ -139,7 +139,7 @@ p {
     font-size: 1.5rem;
 }
 
-/* 4. GENERAL PAGE LAYOUT */
+/* GENERAL PAGE LAYOUT */
 main {
     width: min(1100px, 90%);
     margin: 0 auto;
@@ -166,7 +166,7 @@ main {
     margin: 0 auto;
 }
 
-
+/* HERO SECTION */
 .hero {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
@@ -189,13 +189,19 @@ main {
     font-size: 1.1rem;
 }
 
-.hero-art img {
+.hero-art img,
+.hero > img {
     width: 100%;
     border-radius: var(--radius);
     object-fit: cover;
 }
 
+.hero > img {
+    height: 100%;
+    max-height: 400px;
+}
 
+/* BUTTONS */
 .button,
 .hero a,
 .feedback-form button,
@@ -222,7 +228,7 @@ dialog button:hover {
     text-decoration: none;
 }
 
-
+/* HOMEPAGE CARDS */
 .three-cards,
 .topic-grid,
 .resource-grid {
@@ -258,7 +264,7 @@ dialog button:hover {
     font-weight: bold;
 }
 
-
+/* PROGRESS AND DAILY CHALLENGES */
 .progress-panel {
     margin: 1.5rem 0;
 }
@@ -275,7 +281,7 @@ dialog button:hover {
     border-left: 5px solid var(--yellow);
 }
 
-/* 9. CHALLENGES PAGE */
+/* CHALLENGES PAGE */
 .challenge-controls {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -334,7 +340,7 @@ dialog button:hover {
     margin-top: auto;
 }
 
-
+/* LEARNING RESOURCES */
 .resource-list {
     display: grid;
     gap: 1rem;
@@ -353,7 +359,7 @@ dialog button:hover {
     margin-top: 0;
 }
 
-
+/* FEEDBACK AND FORMS */
 .feedback-section,
 .form-container {
     background-color: var(--white);
@@ -393,33 +399,44 @@ dialog button:hover {
     justify-self: start;
 }
 
-
-.submission-details {
-    background-color: var(--white);
-    padding: 1.5rem;
+/* FORM SUBMISSION DETAILS */
+.submission-card {
+    max-width: 700px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: var(--white);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
 }
 
+.submission-card h1 {
+    margin-top: 0;
+}
+
+.submission-details,
 #submission-details {
     background-color: var(--white);
     padding: 1.5rem;
     border-radius: var(--radius);
     box-shadow: var(--shadow);
+    margin: 1.5rem 0;
 }
 
+.submission-details dt,
 #submission-details dt {
     font-weight: bold;
     color: var(--navy);
     margin-top: 1rem;
 }
 
+.submission-details dd,
 #submission-details dd {
-    margin-left: 0;
+    margin: 0.3rem 0 0;
     color: var(--muted);
+    overflow-wrap: anywhere;
 }
 
-
+/* DIALOG */
 dialog {
     width: min(550px, 90%);
     padding: 2rem;
@@ -442,7 +459,7 @@ dialog button {
     margin: 0.5rem 0.5rem 0.5rem 0;
 }
 
-
+/* FOOTER */
 .site-footer {
     background-color: var(--navy);
     color: var(--white);
@@ -469,7 +486,7 @@ dialog button {
     color: var(--white);
 }
 
-
+/* TABLET */
 @media (max-width: 900px) {
     .three-cards,
     .topic-grid,
@@ -484,7 +501,7 @@ dialog button {
     }
 }
 
-
+/* MOBILE */
 @media (max-width: 760px) {
     .site-header {
         padding: 1rem 5%;
@@ -498,13 +515,11 @@ dialog button {
         font-size: 1.1rem;
     }
 
-    
     #menu-button {
         display: block;
         margin-left: auto;
     }
 
-    
     .site-nav {
         display: none;
         width: 100%;
@@ -556,6 +571,12 @@ dialog button {
     }
 }
 
+/* SMALL MOBILE */
+@media (max-width: 600px) {
+    .submission-card {
+        padding: 1.2rem;
+    }
+}
 
 @media (max-width: 400px) {
     .brand {
@@ -580,7 +601,7 @@ dialog button {
     }
 }
 
-
+/* ACCESSIBILITY: REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -589,52 +610,8 @@ dialog button {
     *,
     *::before,
     *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
-}
-/* Homepage hero image */
-.hero > img {
-    width: 100%;
-    height: 100%;
-    max-height: 400px;
-    object-fit: cover;
-    border-radius: var(--radius);
-}
-
-/* Form action page */
-.submission-card {
-    max-width: 700px;
-    margin: 2rem auto;
-    padding: 2rem;
-    background: var(--white);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-}
-
-.submission-card h1 {
-    margin-top: 0;
-}
-
-.submission-details {
-    margin: 1.5rem 0;
-}
-
-.submission-details dt {
-    font-weight: bold;
-    color: var(--navy);
-    margin-top: 1rem;
-}
-
-.submission-details dd {
-    margin: 0.3rem 0 0;
-    color: var(--dark);
-    overflow-wrap: anywhere;
-}
-
-@media (max-width: 600px) {
-    .submission-card {
-        padding: 1.2rem;
+        animation-duration: 0.01ms;
+        animation-iteration-count: 1;
+        transition-duration: 0.01ms;
     }
 }
